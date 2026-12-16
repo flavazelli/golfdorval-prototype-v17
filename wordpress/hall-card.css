@@ -1,0 +1,99 @@
+/* Native Columns pattern. Choose Full width alignment on the homepage;
+   retain normal content width for interior pages. Copy and media are 56/44. */
+.wp-block-columns.hall-card {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  gap: 0;
+  border: 0;
+  background: #0d4736;
+  border-radius: 10px;
+  overflow: hidden;
+  align-items: stretch;
+  min-height: 350px;
+  flex-wrap: nowrap;
+}
+.wp-block-columns.hall-card.alignfull {
+  width: auto;
+  max-width: none;
+  border-radius: 0;
+  min-height: clamp(420px,36vw,540px);
+}
+.hall-card > .wp-block-column {
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  align-self: stretch;
+}
+.hall-card .hall-card-media {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+.hall-card .hall-image {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+.hall-card .hall-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+  margin: 0;
+  border-radius: 0;
+}
+.hall-card .hall-card-copy {
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(25px,4vw,54px);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+  background: #0d4736;
+}
+.hall-card.alignfull .hall-card-copy {
+  padding-left: max(22px,calc((100vw - 1320px)/2 + clamp(20px,4.3vw,64px)));
+}
+.hall-card .hall-card-copy h3 {
+  margin: 0 0 20px;
+  color: #fff;
+}
+.hall-card .hall-card-copy p {
+  margin: 0;
+  color: #e5f0e9;
+  max-width: 540px;
+}
+.hall-card .hall-card-actions {
+  margin-block-start: 29px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hall-card .wp-block-button__link {border-radius:5px}
+.hall-card .hall-book-button .wp-block-button__link{background:#f1bc63;color:#102f26;border:1px solid #b67a1d;}
+.hall-card .hall-book-button .wp-block-button__link:hover{background:#e4aa4d;color:#102f26;}
+.hall-card .is-style-outline .wp-block-button__link{color:white;border-color:#c8ded1;}
+.hall-card .is-style-outline .wp-block-button__link:hover{color:#f1bc63;border-color:#f1bc63;background:transparent;}
+.hall-card .wp-block-button__link:focus-visible{outline:2px solid #f1bc63;outline-offset:4px;}
+@media (max-width:781px) {
+  .wp-block-columns.hall-card,.wp-block-columns.hall-card.alignfull {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .hall-card > .wp-block-column {flex-basis:auto!important}
+  .hall-card .hall-card-media {
+    order: -1;
+    aspect-ratio: 16/10;
+    width: 100%;
+  }
+  .hall-card .hall-card-copy,.hall-card.alignfull .hall-card-copy {
+    padding: 30px 22px 36px;
+  }
+}

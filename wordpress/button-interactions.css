@@ -1,0 +1,24 @@
+/* Optional global CSS for WordPress/Suede. No JavaScript or animation plugin needed.
+   Use class "on-dark" on dark Cover or Group blocks to make focus rings golden. */
+:where(.wp-element-button,.wp-block-button__link,button[type="submit"]){
+  --button-focus:#0d4736;
+  transition:background-color 160ms ease-out,color 160ms ease-out,border-color 160ms ease-out,outline-color 160ms ease-out,outline-offset 160ms ease-out;
+  outline:2px solid transparent;
+  outline-offset:2px;
+}
+.on-dark :where(.wp-element-button,.wp-block-button__link,button[type="submit"]){
+  --button-focus:#f1bc63;
+}
+:is(.wp-element-button,.wp-block-button__link,button[type="submit"]):focus-visible{
+  outline:2px solid var(--button-focus,#0d4736);
+  outline-offset:4px;
+}
+:is(.wp-element-button,.wp-block-button__link,button[type="submit"]):active{
+  filter:brightness(.96);
+}
+@media(prefers-reduced-motion:reduce){
+  :is(.wp-element-button,.wp-block-button__link,button[type="submit"]){transition:none!important}
+}
+@media(forced-colors:active){
+  :is(.wp-element-button,.wp-block-button__link,button[type="submit"]):focus-visible{outline:2px solid Highlight;outline-offset:4px}
+}

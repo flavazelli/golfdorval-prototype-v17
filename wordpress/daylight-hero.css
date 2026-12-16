@@ -1,0 +1,26 @@
+/* Assign daylight-hero to the full-width native Cover block, and
+   daylight-hero-copy to its inner content Group. Set Cover dim ratio to
+   any nonzero value so Gutenberg retains the cover background element. */
+.wp-block-cover.daylight-hero {
+ min-height:clamp(560px,43vw,680px);padding:0;isolation:isolate
+}
+.wp-block-cover.daylight-hero > .wp-block-cover__background {
+ opacity:1!important;
+ background:linear-gradient(90deg,rgba(8,27,21,.70) 0%,rgba(8,27,21,.60) 52%,rgba(8,27,21,.12) 83%,rgba(8,27,21,0) 100%)!important;
+}
+.wp-block-cover.daylight-hero .wp-block-cover__inner-container {
+ width:min(100%,1320px);padding-inline:clamp(20px,4.3vw,64px);box-sizing:border-box
+}
+.daylight-hero-copy{max-width:610px;color:#fff}
+@media(max-width:1050px){
+ .wp-block-cover.daylight-hero > .wp-block-cover__background {
+ background:linear-gradient(90deg,rgba(8,27,21,.70) 0%,rgba(8,27,21,.62) 66%,rgba(8,27,21,.06) 100%)!important
+ }
+}
+@media(max-width:720px){
+ .wp-block-cover.daylight-hero{min-height:520px;align-items:flex-end}
+ .wp-block-cover.daylight-hero > .wp-block-cover__background {
+ background:linear-gradient(180deg,rgba(8,27,21,.07) 0%,rgba(8,27,21,.64) 36%,rgba(8,27,21,.64) 100%)!important
+ }
+ .daylight-hero-copy{padding-top:195px;padding-bottom:44px}
+}
