@@ -23,13 +23,9 @@ This is a static, client-review HTML prototype, not an installable WordPress the
   - Tournaments
   - Gentilly Hall and event inquiry (one page)
 - News & updates (archive and single posts)
-- Visit
-  - Hours
-  - Contact and directions
-  - Parking
-  - Frequently asked questions
+- Visit (hours, contact and directions, parking, and FAQ on one page)
 
-Each dropdown item has a dedicated English and French page. The language link in the main navigation switches between the two versions. Booking links in the page content open a demo booking dialog. The rates page includes a table of example green fees. The archive uses sample historic posts to demonstrate a dynamic editorial workflow.
+Each dropdown item has a dedicated English and French page. The language link in the main navigation switches between the two versions. Booking links in the page content open a demo booking dialog. The rates page includes Golf Dorval’s archived 2026 green fees, equipment rentals and range prices. The archive uses sample historic posts to demonstrate a dynamic editorial workflow.
 
 ## Design refinement — V17
 
@@ -108,11 +104,17 @@ For production, replace the demo booking dialog with the club's configured Chron
 
 ## Content and asset verification
 
-Official Golf Dorval pages returned errors while preparing this version. Content combines the previous prototype's booking/contact information, publicly available references and explicit historical dates. Green fees, 2027 program dates, restaurant hours, reception room capacity, operational policies and contact details require owner sign-off before launch. Historical mini-golf and junior camp rates are labeled 2026 reference information only. The news items are historical examples, not current announcements. The event and mini-golf group forms open a prepared email in the visitor’s email client. The French copy is a prototype translation and should be copyedited by the client.
+Content from the original site was recovered from archived Golf Dorval WordPress pages and a saved copy of the original driving range page. Historic prices and program dates retain their season labels. The July 2026 booking notice informs the resident booking instructions. Green fees, 2027 program dates, restaurant hours, reception room capacity, operational policies and contact details require owner sign-off before launch. Historical mini-golf and junior camp rates are labeled 2026 reference information only. The news items are historical examples, not current announcements. The event and mini-golf group forms open a prepared email in the visitor’s email client. The French copy is a prototype translation and should be copyedited by the client.
 
 The photos are local copies of real Golf Dorval or instructor imagery found in public sources; no generic golf stock images are used. The asset selection is for customer presentation. Obtain the client's original full-resolution media and confirm reuse permission before public deployment. The logo is a public copy of the club's logo; replace with the original brand file if available. The labels do not claim that a particular hall photo is specifically the Gentilly Hall.
 
 ### Image credits and source references
+
+- `original-driving-range.jpg` and `original-range-practice.jpg`: original Golf Dorval driving range gallery from a September 2025 local save of the club’s site.
+- `original-mini-golf.jpg` and `original-restobar.webp`: original venue photos preserved in the local WordPress media library.
+- `parcours.jpg`: [Golf Dorval’s archived photo of the 18th hole](https://web.archive.org/web/20261007013253/http://www.golfdorval.com/wordpress/wp-content/uploads/2016/02/photo18epetite2-1.jpg).
+- `original-winter-trails.jpg`: [Golf Dorval’s archived winter photo](https://web.archive.org/web/20241228155414/http://www.golfdorval.com/wordpress/wp-content/uploads/2017/12/IMG_0368.jpg).
+- Legacy content also includes the club’s [2026 rates](https://web.archive.org/web/20260207010437/http://www.golfdorval.com/wordpress/en/rates-2026/), [reception halls](https://web.archive.org/web/20170927133815/http://www.golfdorval.com/wordpress/fr/salle-de-reception/), and [July 2026 resident booking procedure](https://web.archive.org/web/20260807112854/http://www.golfdorval.com/wordpress/fr/nouvelle-procedure-pour-la-reservation-de-departs/).
 
 - `course-main.jpg`, `hole9.jpg`, `hole7.jpg`, `hole2.jpg`: Golf Dorval / L. Cayla, as credited by Sortir au Québec. Files from https://sortirauquebec.com/en/images/640x0/listing/43238eb7-ae9b-11f0-acbf-a8a159884adc/ (20251114-31544dac17-01206h.jpg, 20260622-9489ca425f-9e-trous.jpg, 20260622-242cb9af68-7e-trous.jpg, 20260622-8ecaa10dbe-2e-trous.jpg).
 - `mini1.jpg`, `mini2.jpg`, `mini3.jpg`, `mini4.jpg`, `terrace.jpg`, `mini6.jpg`: credited to the official Golf Dorval website by Mini Golf Planet. Files at https://minigolfplanet.com/wp-content/uploads/2026/10/golf-dorval-mini-putt-photo-1-768x576.jpg (numbered 1–6; photo 5 is terrace).
@@ -131,4 +133,4 @@ Additional public information: City of Dorval's sports facilities and September 
 
 ## Validation
 
-Static link and local asset/anchor checks for all 33 HTML files (14 substantive pages in each language, 4 legacy redirects and 1 entry point); JavaScript syntax validation; bundled images verified as readable files. CSS defines desktop, tablet and phone layouts (including mobile menu and sticky-header offsets). Live visual browser/device QA could not be completed because the local preview was unavailable to the browser and Chromium was unavailable in the execution environment. Review homepage and French header at 360, 390, 768, 1024, 1100 and 1440 px before launch; test keyboard menus, dialog focus, any embed and actual forms in WordPress.
+Static checks cover local links, redirects, anchor targets and image files. Chrome checks cover the bilingual navigation, mobile layout, and prototype mini-golf form validation.
