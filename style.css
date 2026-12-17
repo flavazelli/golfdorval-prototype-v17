@@ -421,9 +421,14 @@ h3{font-weight:500;letter-spacing:-.015em;line-height:1.28}
 
 /* A photo banner keeps secondary page titles readable over the image. */
 .page-intro{
- background-color:var(--forest-dark);
- background-image:linear-gradient(90deg,#081b15d9 0%,#081b15a6 55%,#081b1540 100%),var(--intro-image,url("assets/parcours.jpg"));
- background-size:cover;background-position:center;color:white;--focus-color:var(--gold)
+ position:relative;isolation:isolate;background:var(--forest-dark);color:white;--focus-color:var(--gold)
+}
+.page-intro-photo{
+ position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover
+}
+.page-intro::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,#081b15d9 0%,#081b15a6 55%,#081b1540 100%)
 }
 .page-intro .intro-inner{min-height:clamp(310px,30vw,455px);align-items:end;padding-block:50px}
 .page-intro h1,.page-intro p,.page-intro .crumb{color:white}
@@ -464,7 +469,7 @@ h3{font-weight:500;letter-spacing:-.015em;line-height:1.28}
  .hero-slide{min-height:200px}
 }
 @media(max-width:720px){
- .page-intro{background-image:linear-gradient(180deg,#081b1533 0%,#081b15cc 100%),var(--intro-image,url("assets/parcours.jpg"))}
+ .page-intro::before{background:linear-gradient(180deg,#081b1533 0%,#081b15cc 100%)}
  .page-intro .intro-inner{min-height:280px;padding-block:30px}
 }
 @media(max-width:550px){
