@@ -14,15 +14,14 @@ This is a static, client-review HTML prototype, not an installable WordPress the
   - Programs: Dorval Select Club & residents (one page), Junior Golf Camp
 - Activities
   - Driving range & putting green
-  - Mini-golf
+  - Mini-golf with an inquiry form for groups of 20 or more
   - Golf lessons
   - Pro shop
   - Restaurant & terrace
   - Winter trails
 - Groups & events
   - Tournaments
-  - Reception halls / Gentilly
-  - Event inquiry
+  - Gentilly Hall and event inquiry (one page)
 - News & updates (archive and single posts)
 - Visit
   - Hours
@@ -30,7 +29,7 @@ This is a static, client-review HTML prototype, not an installable WordPress the
   - Parking
   - Frequently asked questions
 
-The Book a tee time button is distinct from Reservation information. The former opens a demo booking dialog; the latter is a permanent informational page. The archive uses sample historic posts to demonstrate a dynamic editorial workflow. No status component.
+Each dropdown item has a dedicated English and French page. The language link in the main navigation switches between the two versions. Booking links in the page content open a demo booking dialog. The rates page includes a table of example green fees. The archive uses sample historic posts to demonstrate a dynamic editorial workflow.
 
 ## Design refinement — V17
 
@@ -109,7 +108,7 @@ For production, replace the demo booking dialog with the club's configured Chron
 
 ## Content and asset verification
 
-Official Golf Dorval pages returned errors while preparing this version. Content combines the previous prototype's booking/contact information, publicly available references and explicit historical dates. Green fees, 2027 program dates, restaurant hours, reception room capacity, operational policies and contact details require owner sign-off before launch. Historical mini-golf and junior camp rates are labeled 2026 reference information only. The news items are historical examples, not current announcements. The event form opens a prepared email in the visitor's email client, rather than submitting data to a server. The French copy is a prototype translation and should be copyedited by the client.
+Official Golf Dorval pages returned errors while preparing this version. Content combines the previous prototype's booking/contact information, publicly available references and explicit historical dates. Green fees, 2027 program dates, restaurant hours, reception room capacity, operational policies and contact details require owner sign-off before launch. Historical mini-golf and junior camp rates are labeled 2026 reference information only. The news items are historical examples, not current announcements. The event and mini-golf group forms open a prepared email in the visitor’s email client. The French copy is a prototype translation and should be copyedited by the client.
 
 The photos are local copies of real Golf Dorval or instructor imagery found in public sources; no generic golf stock images are used. The asset selection is for customer presentation. Obtain the client's original full-resolution media and confirm reuse permission before public deployment. The logo is a public copy of the club's logo; replace with the original brand file if available. The labels do not claim that a particular hall photo is specifically the Gentilly Hall.
 

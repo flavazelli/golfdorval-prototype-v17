@@ -22,5 +22,41 @@
  dialog?.querySelector('.close-dialog').addEventListener('click',()=>dialog.close());
  dialog?.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
  document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.archive-list [data-category]').forEach(p=>p.hidden=b.dataset.filter!=='all'&&p.dataset.category!==b.dataset.filter)}));
- document.querySelectorAll('form[data-demo]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(f);const lang=document.body.dataset.language;const subject=lang==='fr'?'Demande de renseignements – Golf Dorval':'Event inquiry – Golf Dorval';const labels=lang==='fr'?{name:'Nom',email:'Courriel',phone:'Téléphone',type:'Type',date:'Date',guests:'Invités',message:'Détails'}:{name:'Name',email:'Email',phone:'Phone',type:'Event type',date:'Preferred date',guests:'Guests',message:'Details'};const body=[...data.entries()].map(([k,v])=>labels[k]+': '+v).join('\n');location.href='mailto:info@golfdorval.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)}));
+ const carousel = document.querySelector('.hero-carousel');
+ if (carousel) {
+   const slides = [...carousel.querySelectorAll('.hero-slide')];
+   const controls = carousel.querySelector('.carousel-controls');
+   const count = controls.querySelector('.carousel-count');
+   let active = 0;
+
+   controls.querySelectorAll('button').forEach(button => {
+     button.addEventListener('click', () => {
+       slides[active].hidden = true;
+       active = (active + Number(button.dataset.slideStep) + slides.length) % slides.length;
+       slides[active].hidden = false;
+       count.textContent = `${active + 1} / ${slides.length}`;
+     });
+   });
+   controls.hidden = false;
+ }
+
+ document.querySelectorAll('form[data-demo]').forEach(form => {
+   form.addEventListener('submit', event => {
+     event.preventDefault();
+     const french = document.body.dataset.language === 'fr';
+     const miniGolf = form.dataset.demo === 'mini-golf';
+     const subjects = french
+       ? { event: 'Demande de renseignements', miniGolf: 'Demande de groupe pour le mini-golf' }
+       : { event: 'Event inquiry', miniGolf: 'Mini-golf group inquiry' };
+     const labels = french
+       ? { name: 'Nom', email: 'Courriel', phone: 'Téléphone', type: 'Type', date: 'Date', guests: 'Invités', message: 'Détails' }
+       : { name: 'Name', email: 'Email', phone: 'Phone', type: 'Event type', date: 'Preferred date', guests: 'Guests', message: 'Details' };
+     const subject = `${miniGolf ? subjects.miniGolf : subjects.event} – Golf Dorval`;
+     const body = [...new FormData(form)]
+       .filter(([, value]) => value.trim())
+       .map(([key, value]) => `${labels[key]}: ${value}`)
+       .join('\n');
+     location.href = `mailto:info@golfdorval.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+   });
+ });
 })();
