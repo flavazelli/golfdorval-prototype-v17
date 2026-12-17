@@ -24,20 +24,67 @@
  document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('.archive-list [data-category]').forEach(p=>p.hidden=b.dataset.filter!=='all'&&p.dataset.category!==b.dataset.filter)}));
  const carousel = document.querySelector('.hero-carousel');
  if (carousel) {
+   const track = carousel.querySelector('.hero-slides');
    const slides = [...carousel.querySelectorAll('.hero-slide')];
    const controls = carousel.querySelector('.carousel-controls');
    const count = controls.querySelector('.carousel-count');
+   const playback = controls.querySelector('[data-carousel-playback]');
+   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
    let active = 0;
+   let playing = !reducedMotion.matches;
+   let hovered = false;
+   let timer;
 
-   controls.querySelectorAll('button').forEach(button => {
+   function showSlide(step) {
+     slides[active].hidden = true;
+     active = (active + step + slides.length) % slides.length;
+     slides[active].hidden = false;
+     count.textContent = `${active + 1} / ${slides.length}`;
+   }
+
+   function updatePlayback() {
+     window.clearInterval(timer);
+     const rotating = playing && !hovered && !document.hidden;
+     track.setAttribute('aria-live', rotating ? 'off' : 'polite');
+     playback.dataset.carouselPlayback = playing ? 'playing' : 'paused';
+     playback.setAttribute('aria-label', playing ? playback.dataset.pauseLabel : playback.dataset.playLabel);
+     if (rotating) timer = window.setInterval(() => showSlide(1), 7000);
+   }
+
+   function pausePlayback() {
+     playing = false;
+     updatePlayback();
+   }
+
+   playback.addEventListener('click', () => {
+     playing = !playing;
+     updatePlayback();
+   });
+   controls.querySelectorAll('[data-slide-step]').forEach(button => {
      button.addEventListener('click', () => {
-       slides[active].hidden = true;
-       active = (active + Number(button.dataset.slideStep) + slides.length) % slides.length;
-       slides[active].hidden = false;
-       count.textContent = `${active + 1} / ${slides.length}`;
+       pausePlayback();
+       showSlide(Number(button.dataset.slideStep));
      });
    });
+   carousel.addEventListener('pointerenter', event => {
+     if (event.pointerType !== 'mouse') return;
+     hovered = true;
+     updatePlayback();
+   });
+   carousel.addEventListener('pointerleave', event => {
+     if (event.pointerType !== 'mouse') return;
+     hovered = false;
+     updatePlayback();
+   });
+   carousel.addEventListener('focusin', event => {
+     if (event.target.matches(':focus-visible') || track.contains(event.target)) pausePlayback();
+   });
+   reducedMotion.addEventListener('change', event => {
+     if (event.matches) pausePlayback();
+   });
+   document.addEventListener('visibilitychange', updatePlayback);
    controls.hidden = false;
+   updatePlayback();
  }
 
  document.querySelectorAll('form[data-demo]').forEach(form => {
