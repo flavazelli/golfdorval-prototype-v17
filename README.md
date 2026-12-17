@@ -110,7 +110,7 @@ The photos are local copies of real Golf Dorval or instructor imagery found in p
 
 ### Image credits and source references
 
-- `original-driving-range.jpg` and `original-range-practice.jpg`: original Golf Dorval driving range gallery from a September 2025 local save of the club’s site.
+- `original-driving-range.jpg`, `original-range-practice.jpg` and `original-range-bays.jpg`: original Golf Dorval driving range gallery from a September 2025 local save of the club’s site.
 - `original-mini-golf.jpg` and `original-restobar.webp`: original venue photos preserved in the local WordPress media library.
 - `parcours.jpg`: [Golf Dorval’s archived photo of the 18th hole](https://web.archive.org/web/20261007013253/http://www.golfdorval.com/wordpress/wp-content/uploads/2016/02/photo18epetite2-1.jpg).
 - `original-winter-trails.jpg`: [Golf Dorval’s archived winter photo](https://web.archive.org/web/20241228155414/http://www.golfdorval.com/wordpress/wp-content/uploads/2017/12/IMG_0368.jpg).
@@ -126,6 +126,7 @@ The photos are local copies of real Golf Dorval or instructor imagery found in p
   - 9cb4d2e1-753f-4676-b65d-d75ca3c6f0aa.jpg
   - 8d56840c-ed3d-4ba6-9001-c9af0aed1abd.jpg
 - `junior1.jpg`, `junior2.jpg`: Bruce Eaves Golf Lessons, https://www.bruceeavesgolflessons.com/templates/yootheme/cache/c7/Jr-c7a5cbad.jpeg and https://www.bruceeavesgolflessons.com/templates/yootheme/cache/f5/IMG_3766-f5b3fcee.jpeg.
+- `bruce-eaves.jpg`: the [instructor portrait used by Bruce Eaves Golf Lessons](https://www.bruceeavesgolflessons.com/templates/yootheme/cache/e8/2024-05-19_Bruce_Eaves-3534-e8ec4512.jpeg).
 - `logo.png`: Golf Dorval logo via https://findgolfcourses.ca/course-logos/full/golf-dorval.png.
 - Plus Jakarta Sans Open Font License included with assets. Verified reference stylesheet: https://www.golfgoldeneagle.com/_astro/Layout.4NDtsL4D.css (served by https://www.golfgoldeneagle.com/ on December 16, 2026), with --font-sans:var(--font-jakarta) and Plus Jakarta Sans fallback. Official licensed font source: https://github.com/google/fonts/tree/main/ofl/plusjakartasans.
 
